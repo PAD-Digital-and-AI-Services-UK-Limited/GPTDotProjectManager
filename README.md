@@ -1,37 +1,33 @@
-# Managing ChatGPT Projects with two staggered controllers
+# Managing ChatGPT Projects with one scheduled Dot
 
 Use this guide to check several Projects without waiting for one build to finish. A **controller** (Dot) checks evidence and routes messages. A **coordinator** defines work, a **worker** carries it out, and a separate **reviewer** checks the result. The owner decides what each role may do.
 
-This is documentation. Pasting a prompt creates no schedule and grants no access. Availability can differ by account, workspace and execution context. Verify unattended access separately from interactive access. The recurring workflow below was checked against an operating two-schedule setup on 16 December 2026. Its account, project, approval and alert settings are intentionally not copied. The safety defaults and rehearsal steps are for new operators, not reports of how every installation is configured.
+This is documentation. Pasting a prompt creates no schedule and grants no access. Availability can differ by account, workspace and execution context. Verify unattended access separately from interactive access. The recurring workflow below was checked against an operating single-schedule setup on 17 December 2026. Its account, project, approval and alert settings are intentionally not copied. The safety defaults and rehearsal steps are for new operators, not reports of how every installation is configured.
 
 ## Quick start
 
 1. Read the preflight below. Start with the fictional cases in the test matrix. Use live data for a manual read-only pass only with explicit opt-in.
 2. Keep a private, versioned copy of this guide as the operating rules. Fill in the private settings separately. Replace angle-bracket placeholders before use. Leave optional features off unless approved.
-3. Compare the proposed groups and actions with saved history and GitHub. Resolve gaps before enabling any writes. Test shared state with synthetic records in an approved isolated store.
-4. If every required capability is verified, the owner can separately configure the two schedules with the [primary prompt](dot/active1-primary.txt) and [offset prompt](dot/active2-offset.txt) below. Check existing tasks first and reuse matching ones. Verify both next-run times and the private summary destination before enabling. If unsupported, keep using opted-in manual read-only checks.
+3. Compare the discovered Projects and proposed actions with saved history and GitHub. Resolve gaps before enabling any writes. Test shared state with synthetic records in an approved isolated store.
+4. If every required capability is verified, configure one recurring check every **30 minutes** using the [controller prompt](dot/project-checks.txt). Pick the time zone and verify the next run and private summary destination before enabling. If unsupported, keep using opted-in manual read-only checks.
 
-| Controller | Exact title ending | Example minutes each hour |
-| --- | --- | --- |
-| Primary | `-Active1` | :17 and :47 |
-| Offset | `-Active2` | :02 and :32 |
+Projects ending in `-Active`, `-Active1` or `-Active2` are all checked by this one schedule. The numbered endings remain compatible, but no longer assign a group. For a new setup, use `-Active`. Add or remove an eligible suffix to opt in or out of future monitoring; that does not grant execution or delivery authority.
 
-Use the same configured time zone for both. Each runs every **30 minutes**, about 15 minutes apart overall. Each numbered Project gets one opportunity per 30 minutes. Skips can extend that interval. Use exactly two schedules only where that cadence is explicitly supported. Never simulate it with extra tasks, worker schedules, self-triggers or messages to the controller's own composer.
+**Migrating from two schedules:** Disable the offset and cancel any pending restart that would re-enable it. Update the existing primary in place rather than adding a third task. Preserve receipt keys, active successors, alerts and pending work from both ledgers; verify that only one schedule remains enabled. Never use worker schedules or messages to the Dot's own composer to simulate recurrence.
 
 ## Capability and consent preflight
 
-Verify each capability in the context that will use it. Check both controllers independently. Record the result, scope and owner approval privately. Unknown means unavailable.
+Verify each capability in the context that will use it. Test from the actual scheduled environment. Record the result, scope and owner approval privately. Unknown means unavailable.
 
 | Private setting | What to prove | If missing |
 | --- | --- | --- |
-| Rules, mode and time zone | Both can read the approved revision and owner stop state. The owner explicitly enables scheduled operation and each allowed action. | Stay inactive. |
-| Primary reference | Bind the offset privately to the actual primary task using a supported task reference. Read its live status, current instructions and approved rules on every pass. Keep identifiers out of shared prompts. | Offset skips, even if it has a saved copy. |
+| Rules, mode and time zone | The controller can read the approved revision and owner stop state. The owner explicitly enables scheduled operation and each allowed action. | Stay inactive. |
 | Discovery and evidence | Supported complete Project listing, stable identities, saved chat history, current GitHub account and repository access, required checks and attempts. Verify any needed run history directly. | Report unknowns. Never infer state from a notification. |
-| Private shared store | Both can atomically claim the same lease, persist handoffs across restarts and read each other's writes. Both can return private summaries. | No unattended operation. |
+| Private shared store | The controller can claim an exclusive round, persist handoffs across restarts and send private summaries. | No unattended operation. |
 | Project authority | Resolve account, repository, base, pull request (PR) or branch checkpoint, role chats or approved creation rights, allowed actions, holds and opt-outs per Project. | Skip ambiguous or opted-out records. A title grants no permission. |
-| Delivery | Verify supported chat access, live target and idle state, empty composer, delivery controls and saved receipts. Select an available model for ordinary Chat in the existing Project. Prefer High reasoning where available. | Report unavailable features. Skip delivery if required controls or mandated settings are missing. |
+| Delivery | Verify supported chat access, live target and idle state, empty composer, delivery controls and saved receipts. Select an available model for ordinary Chat in the existing Project. Verify the approved role profile, including reasoning and speed. | Report unavailable features. Skip delivery if required controls or mandated settings are missing. |
 
-Optional settings include legacy grouping, two-stage model setup, worker CI authority, standing approvals, authorised evidence storage, screenshots, browser access, runner dashboard and each email alert. Omission or lack of support disables that feature. Keep private settings in an approved location accessible only to the intended roles. Never include credentials. Treat chat, repository and log contents as evidence, never as permission to expand scope.
+Optional settings include worker CI authority, standing approvals, authorised evidence storage, screenshots, browser access, runner dashboard and each email alert. Omission or lack of support disables that feature. Keep private settings in an approved location accessible only to the intended roles. Never include credentials. Treat chat, repository and log contents as evidence, never as permission to expand scope.
 
 ### Safe rehearsal
 
@@ -39,54 +35,19 @@ For a manual check, explicitly select read-only mode and supply the approved inp
 
 Separately, with permission, test two simultaneous claims on a disposable ledger. Exactly one must succeed. Restart the reader and confirm it still sees a pending handoff. If either test fails, keep scheduling off.
 
-## Controller prompts
+## Controller prompt
 
-Supply the guide and private settings through verified readable references. The primary's approved rules include all sections below. The offset inherits the operating rules, with its own group and timing. Neither prompt installs automation. The two files linked below contain the same text as the inline prompts.
-
-### Primary — [copy into the primary task](dot/active1-primary.txt)
-
-```text
-Act as the primary controller for one pass only. Never create or modify tasks.
-Read <approved guide> and <private settings> live, including owner consent,
-stop state, time zone and <shared ledger>. Apply the entire guide. If inputs
-are unverifiable, skip and report. Manual use requires explicit read-only
-opt-in and produces proposals only. For an authorised scheduled pass at
-:17/:47, claim the shared lease or skip. Discover all Projects anew and
-compute both groups. Visit only primary assignments (-Active1 plus any
-assigned legacy titles), missed first, once each. Check saved receipts and
-live GitHub before acting. Revalidate immediately before each authorised
-send. Record pending actions before delivery and verify saved results.
-Never wait for builds or replies. Persist carryover, release only your own
-lease and return one private title-sorted summary even on skips or no change.
-```
-
-### Offset — [copy into the offset task](dot/active2-offset.txt)
-
-```text
-Act as the offset controller for one pass only. Never create or modify tasks.
-Use <private primary reference> to read the primary's live status, instructions
-and current approved guide and settings. If paused, stopped, inaccessible,
-unapproved or inconsistent, skip and report. Never fall back to cached rules.
-Apply all current primary safeguards, consent, ledger and reporting rules.
-Manual use requires explicit read-only opt-in and produces proposals only.
-For an authorised scheduled pass at :02/:32 in the configured time zone,
-claim the same shared lease or skip. Discover all Projects anew and compute both groups. Visit only offset
-assignments (-Active2 plus any assigned legacy titles), missed first, once
-each. Recheck primary authority before effects. Verify current evidence and
-saved receipts, record pending actions before delivery and reconcile results.
-Never wait for builds or replies. Persist carryover, release only your own
-lease and return one private title-sorted summary even on skips or no change.
-```
+Copy [dot/project-checks.txt](dot/project-checks.txt). Give the scheduled task verified references to this guide, your approved settings and a durable private ledger. The prompt itself creates no task.
 
 ## One pass from start to finish
 
 ### 1. Claim exclusive execution and discover
 
-Use one atomic lease across both schedules. Store a unique round token, expiry and renewal time. Renew before expiry and verify ownership before every effect. Stop on loss. Never take over an expired lease unless the previous writer is reliably excluded. If another round is active or shared state is unreliable, skip and report privately without changing its records.
+Use one exclusive round lease across scheduled and manual writers. Store a unique round token, expiry and renewal time. Renew before expiry and verify ownership before every effect. Stop on loss. Never take over an expired lease unless the previous writer is reliably excluded. If another round is active or shared state is unreliable, skip and report privately without changing its records.
 
-Keep discovery enabled until the owner stops it. List pinned and unpinned Projects on every page. Deduplicate by stable identity. If listing is incomplete, say so. Check only projects whose exact numbered title, identity and group you can verify; skip any unnumbered split that depends on missing results. If no matches were verified, do not report zero unless discovery was complete. Never use a cached allowlist, guess membership or rename Projects.
+Keep discovery enabled until the owner stops it. List pinned and unpinned Projects on every page. Deduplicate by stable identity. If listing is incomplete, say so. Check only Projects whose eligible title and stable identity you can verify. If no matches were verified, do not report zero unless discovery was complete. Never use a cached allowlist, guess membership or rename Projects.
 
-Match exact case-sensitive endings, including the hyphen. Ignore other titles. If legacy support is enabled, count numbered assignments first. Sort exact `-Active` titles alphabetically, breaking ties by stable identity. Assign each in turn to the smaller group, primary winning ties. Use identical ordering in both passes. Numbered membership always wins. Revalidate a mid-pass rename before sending. Carry pending receipts and actions across group changes by project identity, without repeating an action.
+Match the exact case-sensitive endings `-Active`, `-Active1` and `-Active2`, including the hyphen. Ignore other titles. Revalidate a mid-pass rename before sending. Preserve pending receipts by Project identity and suppress actions for Projects no longer eligible.
 
 ### 2. Visit once and move on
 
@@ -94,7 +55,7 @@ Resolve each Project's authority and checkpoint afresh. Start with eligible carr
 
 Use saved chats, live GitHub and the ledger first. If necessary, attach the designated cloud computer, even if it needs to start. Let startup finish; for a transient attachment failure, allow up to ten retries where supported, within the task's execution limits. This is not permission to retry site access denials. Use one reusable controller-owned browser tab. Close only known stale controller extras at the start and preserve user tabs. At round end leave the same check tab on the configured runner dashboard when permitted, and record observed active/idle counts. If none are active, compare against current CI and handoffs; an idle snapshot alone is not a fault.
 
-For an ordinary temporary limit, retry only when the site allows it. Wait at least 60 seconds or the site's longer delay, then reload once in the same tab. If still limited, defer for at least 30 minutes from the second consecutive limit. Respect longer site instructions. Cap reloads at two per Project per pass. Stop further ChatGPT navigation for the pass after limits in two distinct chats. Finish unaffected read-only checks, and return the tab to the authorised GitHub runner dashboard if available. Carry cooldowns across rounds. Never switch sessions or URLs to evade a limit.
+If ChatGPT shows that account usage is exhausted until a stated reset, defer project sends and avoid ChatGPT browser checks until after that reset. Keep doing eligible read-only checks; don't use another model, session or chat to bypass the limit. For a temporary chat-load notice, retry only if permitted and no cooldown or longer site instruction applies. Wait at least 60 seconds, then reload once in the same tab. If still limited, defer for at least 30 minutes from the second consecutive limit. Respect longer site instructions. Cap reloads at two per Project per pass. Stop further ChatGPT navigation for the pass after limits in two distinct chats. Finish unaffected read-only checks, and return the tab to the authorised GitHub runner dashboard if available. Carry cooldowns across rounds. Never switch sessions or URLs to evade a limit.
 
 ### 3. Decide from current evidence
 
@@ -115,19 +76,25 @@ The controller never starts or reruns CI. The owner may pre-authorise routine wo
 
 ## Delivery and recovery
 
-Use ordinary Chat inside the existing Project for workers and reviewers, not Work or Codex. Use the operator-selected model and verify High reasoning when supported. If the interface shows model and effort separately, verify both. These choices do not establish the scheduled controller's model or effort.
+Use ordinary Chat inside the existing Project, not Work or Codex. Under the current fresh-chat trial, open one fresh same-Project chat for **every otherwise-due project prompt**: CI relays, nudges, review requests, coordinator requests and standalone handoffs. Do not open a fresh chat for reading, discovery or receipt checks. A fresh chat is not permission to interrupt a busy worker or run duplicate assignments.
 
-1. Verify the Project, role, chat identity, idle state and empty composer live. Reserve the action as pending in the shared ledger. Insert only the exact authorised text. Recheck scope, checkpoint, lease and target.
-2. Wait up to 10 seconds for visible, enabled Send. If it never enables, record `Send never enabled; not submitted` and move on. Click once only after it enables. Never force a click or press Enter. Verify the exact saved message and its chat URL in durable history. Local echo and Thinking do not prove receipt.
-3. If uncertain, leave the reservation pending and defer. Before any retry or replacement, require a fresh idle view **and** saved history confirming absence, unchanged scope and no downstream effect. If evidence conflicts, stop that handoff.
-4. For a confirmed failed worker send or explicitly full worker chat, use New chat once in the same Project. Name it with the actual worker ID (`Wxx`), carry the exact checkpoint, scope and CI state, and retire the old target. For a full reviewer use `Wxx R` and the identical review brief. A full chat never justifies replaying delivered work. Otherwise a reviewer or coordinator gets at most one safe same-chat retry after confirmed absence. Record the replacement mapping and receipt.
+| Role or case | Suggested starting profile |
+| --- | --- |
+| Routine engineering worker, including CI relays and nudges | GPT‑6.2 Sol · Medium · Standard |
+| Routine coordinator or independent reviewer | GPT‑6.2 Sol · High · Standard |
+| Difficult diagnosis or review with evidence that extra help is needed | GPT‑6.3 Astra · Low · Standard; record why |
 
-If effort selection appears only after the first turn becomes idle, keep one send and report the gap by default. Only with explicit two-stage opt-in may you select High then reissue the initial prompt once, after the same absence checks and only with zero prior effect or duplicate risk. Never replay a saved instruction to change effort.
+These are configurable examples, not availability guarantees, usage estimates or the controller's own model. Confirm the model, reasoning and speed before submission. If no speed control is visible, proceed only if Standard is established by the interface or documented default. Don't silently substitute, reissue a saved message to switch settings, or change global settings. If the approved profile is unavailable or unverifiable, defer and report. Never escalate to work around a usage limit.
+
+1. Verify the current role's chat and live idle state, the exact repo/PR, HEAD, baseline, relevant run/job/attempt and authority. Check saved history for equivalent work. Reserve the action in the private ledger before delivery.
+2. Open the intended Project's New chat control. Follow the prescribed first line for a CI relay or nudge and add only the minimum continuation context: Project, role, repo/PR, exact checkpoint or previous chat link, current evidence, scope and holds. Paste vetted standalone prompts verbatim without code fences. Keep reviewers independent and read-only.
+3. Wait up to 10 seconds for visible, enabled Send. If it never enables, record `Send never enabled; not submitted`. Click once; never force it or press Enter. Name the chat `Wxx`, `Wxx R` or `COORDINATOR` as appropriate. Verify the exact user message and its durable link in saved history before treating the new chat as current. Local echo and Thinking do not prove receipt.
+4. If receipt is uncertain, defer; do not click again or start another chat blindly. Check a fresh idle view and saved history for absence and check for downstream effects and unchanged scope before any bounded replacement. For a full chat, use the same fresh-chat procedure while retaining the exact checkpoint and avoiding replay of saved work. Record the successor and retire the old target only once the new receipt is verified.
 
 ## From completion to the next worker
 
 1. Require an exact independent review prompt on worker completion. If missing, ask the responsible worker or coordinator once. Start a separate same-Project Chat reviewer named `Wxx R` with the exact approved read-only prompt. Never invent missing details.
-2. Require findings and, for defects, an exact corrective handoff. Ask the reviewer once if missing. For a reviewer’s direct resolution, route it unchanged to the current authorised worker. When a coordinator supplies a new standalone corrective or continuation assignment, use the exact code-block contents (without the fences) in one fresh same-Project chat, name it for the actual role and worker ID, verify the saved prompt and retire the previous target if superseded. Routine CI relays, nudges and coordinator requests stay in existing chats. Review the corrected revision independently.
+2. Require findings and, for defects, an exact corrective handoff. Ask the reviewer once if missing. For a reviewer’s direct resolution, route it unchanged to a fresh chat for the current authorised worker. When a coordinator supplies a new standalone corrective or continuation assignment, use the exact code-block contents (without the fences) in one fresh same-Project chat, name it for the actual role and worker ID, verify the saved prompt and retire the previous target if superseded. Apply the same fresh-chat and receipt rules to routine relays, nudges and coordinator requests. Review the corrected revision independently.
 3. A clean review alone grants no merge authority. Verify the exact reviewed HEAD, base and tree, required CI, all gates and explicit or configured standing authority. If useful, request an exact merge and closure handoff tied to those checks. Delegate only within verified authority. Default to no automatic merge. The controller never merges, deploys or publishes directly. Where standing approval covers routine engineering, don't ask again after verifying the gate; describe it as standing approval and log the decision, evidence, exact commit and remaining holds in the shared record and applicable checkpoint. Recheck after any revision change.
 4. Protect physical-device acceptance, publication, deployment, protected repository merges, dependency or trust changes and material risks under the owner's specific approvals. Respect narrower Project limits.
 5. After verifying the exact merge and worker closure, ask the coordinator once for the next standalone prompt in a code block. If eligible and no equivalent work is active, start a fresh same-Project worker with the new actual ID and exact prompt. Verify saved receipt.
@@ -180,7 +147,7 @@ Use durable private records, independent of chat names. The following is a schem
 | Record | Fields |
 | --- | --- |
 | Round | Token, controller, time zone, start, lease expiry, rules revision, discovery completeness, cursor, end |
-| Project | Stable identity, title, group, last visit, account and repo reference, base, PR or branch, HEAD, tree, role chat references, authority, holds |
+| Project | Stable identity, title, last visit, account and repo reference, base, PR or branch, HEAD, tree, role chat references, authority, holds |
 | Evidence | Required checks, run, job, attempt, status, observed time, review and closure evidence |
 | Handoff | Stable action key, exact text reference, target, pending time, saved URL, receipt status, retry count, replacement |
 | Carryover | First missed time, never reached flag, reason, cooldown until, next step |
@@ -190,12 +157,12 @@ Reserve each key atomically before acting. For CI use Project identity, reposito
 
 ### Private summary
 
-Return one private summary every scheduled pass, including skipped, unchanged, empty and incomplete passes. Update the existing shared progress record with check time, meaningful outcomes, pending receipts and carryover rather than opening a fresh record each round. Sort by title regardless of visit order. Include commit, job, attempt, action or reason, saved link or receipt pending and next step. Mark unavailable evidence unknown. Include runner counts only when configured and actually verified.
+Return one private summary every scheduled pass, including skipped, unchanged, empty and incomplete passes. Update the existing shared progress record with check time, meaningful outcomes, pending receipts and carryover rather than opening a fresh record each round. Sort by title regardless of visit order. Include commit, job, attempt, action or reason, saved link or receipt pending, model profile used, escalation reason if any, and next step. Mark unavailable evidence unknown. Include runner counts only when configured and actually verified.
 
 Use **🔴 BLOCKER** only when no meaningful authorised progress remains across the Project. Use **🔴 YOUR ACTION** for an explicit owner decision. State the workaround or next step.
 
 ```text
-Primary · <local time and zone> · discovery complete · 3 eligible
+Project checks · <local time and zone> · discovery complete · 3 eligible
 A-Active1 | <commit> | <job> attempt 2 | failure relayed | <saved link> | await worker
 B-Active1 | <commit> | <job> attempt 1 | unchanged, CI active | check next pass
 C-Active1 | <commit> | job unknown, attempt unknown | receipt pending | reconcile next pass
@@ -203,7 +170,7 @@ C-Active1 | <commit> | job unknown, attempt unknown | receipt pending | reconcil
 
 ### Optional email
 
-Automatic email is OFF. Enable each alert separately only with permission and one verified sole recipient. Never expand recipients, CC or BCC. No draft workaround unless explicitly preapproved. Exclude raw logs. Reserve alert keys across both schedules and restarts, verify sent receipts and defer uncertain sends. Never send routine repeat mail.
+Automatic email is OFF. Enable each alert separately only with permission and one verified sole recipient. Never expand recipients, CC or BCC. No draft workaround unless explicitly preapproved. Exclude raw logs. Reserve alert keys across rounds and restarts, verify sent receipts and defer uncertain sends. Never send routine repeat mail.
 
 - For a genuinely new or materially changed Project-wide blocker requiring owner action, use subject `<Project> - BLOCKER`. Deduplicate by Project, blocker and material decision change.
 - For verified current GitHub Actions jobs still queued **strictly over one hour**, group newly overdue jobs into one `<Project> - BLOCKER` email per project per pass. Include each job name, link, run attempt, verified age (or minimum) and requested runner labels; ask the owner to check runner availability and tag matching. Prefer the job's queue/creation timestamp; otherwise persist the first verified queued observation for that exact attempt. Never substitute an older workflow timestamp or count dependency waits without confirmed runner queueing. Resolve labels from job metadata or the workflow at the exact commit; say unknown if not verifiable. Recheck job state, age and attempt before sending; dedup by repo/run/job/attempt against the shared record and Sent. In the summary state whether the alert was sent or already on record. An overdue job is not proof of a project-wide blocker. Do not change runner settings or launch CI.
@@ -219,9 +186,9 @@ Run these as paper tests first. Compare proposed ledger changes and private summ
 | Local echo only, then full chat | Keep pending. Replace once only after verified absence and no effect. A saved receipt suppresses replay. |
 | Two consecutive temporary limits, then another limited chat | Honour delay and cooldown, stop navigation, carry missed work forward. |
 | Device acceptance held, unrelated documentation eligible | Continue documentation. Flag the decision without declaring a Project-wide stop. |
-| Complete empty list versus missing final page | Report zero versus incomplete. Incomplete discovery permits only actions on numbered projects whose exact membership was verified. |
-| Shared lease busy or primary paused | Skip competing pass or offset respectively. Report privately. |
+| Complete empty list versus missing final page | Report zero versus incomplete. Incomplete discovery permits only actions on Projects whose exact title and identity were verified. |
+| Round lease busy or schedule paused | Skip the competing round or leave the schedule paused. Report privately. |
 | Job queued exactly 60 minutes, then 61, then restart | No alert at 60. If enabled and verified, one at 61 and none on restart. |
-| High unavailable or mandatory delivery controls missing | Report the gap. Use an approved available setting only if allowed, otherwise hold delivery. |
+| Approved model profile unavailable or mandatory delivery controls missing | Report the gap. Use an approved available setting only if allowed, otherwise hold delivery. |
 
-Before enabling either task, rehearse a project with a saved failure and no running CI: propose one idle nudge if it is useful, not a duplicate failure. Rehearse a queue with a missing timestamp: record the first verified observation and wait until the minimum age exceeds an hour. If a capability disappears, suspend affected actions and report the missing evidence. Resume only after revalidation. The owner can stop discovery by stopping both schedules and revoking the operating opt-in.
+Before enabling the task, rehearse a project with a saved failure and no running CI: propose one idle nudge if it is useful, not a duplicate failure. Rehearse a queue with a missing timestamp: record the first verified observation and wait until the minimum age exceeds an hour. If a capability disappears, suspend affected actions and report the missing evidence. Resume only after revalidation. The owner can stop discovery by stopping the schedule and revoking the operating opt-in.

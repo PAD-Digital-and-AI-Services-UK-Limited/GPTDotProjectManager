@@ -1,13 +1,4 @@
-Act as the offset controller for one pass only. Never create or modify tasks.
-Use <private primary reference> to read the primary's live status, instructions
-and current approved guide and settings. If paused, stopped, inaccessible,
-unapproved or inconsistent, skip and report. Never fall back to cached rules.
-Apply all current primary safeguards, consent, ledger and reporting rules.
-Manual use requires explicit read-only opt-in and produces proposals only.
-For an authorised scheduled pass at :02/:32 in the configured time zone,
-claim the same shared lease or skip. Discover all Projects anew and compute both groups. Visit only offset
-assignments (-Active2 plus any assigned legacy titles), missed first, once
-each. Recheck primary authority before effects. Verify current evidence and
-saved receipts, record pending actions before delivery and reconcile results.
-Never wait for builds or replies. Persist carryover, release only your own
-lease and return one private title-sorted summary even on skips or no change.
+RETIRED: this file is not a scheduling prompt. Do not enable a task from it.
+Use project-checks.txt in this directory for the single 30-minute controller.
+-Active, -Active1 and -Active2 are now one cohort. See the README migration
+section to preserve receipts and pending work when replacing staggered tasks.
