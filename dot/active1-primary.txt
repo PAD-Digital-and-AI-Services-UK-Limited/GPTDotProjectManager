@@ -1,4 +1,0 @@
-RETIRED: this file is not a scheduling prompt. Do not enable a task from it.
-Use project-checks.txt in this directory for the single 30-minute controller.
--Active, -Active1 and -Active2 are now one cohort. See the README migration
-section to preserve receipts and pending work when replacing staggered tasks.
